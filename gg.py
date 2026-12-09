@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import os
@@ -256,3 +257,14 @@ class FileScanner:
 
 class EncryptionEngine:
     """Orquesta el cifrado de todos los archivos detectados."""
+
+    def __init__(self, cipher: HybridCipher):
+        self.cipher = cipher
+        self.encrypted_count  = 0
+        self.failed_count     = 0
+        self.total_bytes      = 0
+
+    def run(self, files: List[Path]) -> None:
+        total = len(files)
+        log.info(f"Iniciando cifrado de {total} archivos...")
+        start = time.perf_counter()
