@@ -1,5 +1,6 @@
 
 from __future__ import annotations
+
 import os
 import sys
 import time
@@ -226,3 +227,21 @@ class FileScanner:
         results: Set[Path] = set()
         for root in self.roots:
             log.info(f"Escaneando: {root}")
+            try:
+                for dirpath, dirnames, filenames in os.walk(root):
+                    # Filtrar subdirectorios in situ (corta el walk)
+                    dirnames[:] = [
+                        d for d in dirnames
+                        if d.lower() not in CFG.skip_dirs
+                        and not d.startswith(".")
+                    ]
+
+                    for fn in filenames:
+                        full = Path(dirpath) / fn
+                        try:
+                            if self._is_candidate(full):
+                                results.add(full.resolve())
+                        except OSError:
+                            pass
+            except PermissionError as e:
+                log.warning(f"Permiso denegado en {dir
